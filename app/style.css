@@ -1,0 +1,99 @@
+:root {
+  --ink: #f5f1e8;
+  --muted: #c9c2b4;
+  --bg: #14100c;
+  --panel: #221c15;
+  --line: #3a3126;
+  --gold: #f5b301;
+  --green: #3ddc84;
+  --amber: #ffb020;
+  --red: #ff6b5e;
+  --link: #ffd75e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: #1d1712;
+}
+.brand { color: var(--ink); font-weight: 800; font-size: 20px; text-decoration: none; }
+.tag { color: var(--gold); font-size: 13px; font-weight: 700; white-space: nowrap; }
+main { max-width: 1080px; margin: 0 auto; padding: 0 20px 48px; }
+a { color: var(--link); }
+.hero { padding: 28px 0 8px; }
+.kicker { color: var(--gold); font-weight: 700; letter-spacing: 0.04em; margin: 0 0 8px; }
+h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; }
+.lede { color: var(--muted); max-width: 720px; margin: 0 0 12px; }
+.stats { font-size: 15px; }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: end;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; margin: 18px 0 8px;
+}
+.controls label { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+.controls input, .controls select {
+  background: #14100c; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 9px 10px; font: inherit; font-size: 15px;
+}
+.controls .search { flex: 1 1 260px; }
+.controls .search input { width: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.chip {
+  background: transparent; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.chip.on { background: var(--gold); color: #14100c; border-color: var(--gold); font-weight: 700; }
+.count { color: var(--muted); font-size: 14px; margin: 10px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.pct { background: var(--red); color: #fff; font-weight: 800; border-radius: 6px; padding: 2px 8px; font-size: 15px; }
+.signal { font-weight: 800; font-size: 12px; letter-spacing: 0.05em; border-radius: 6px; padding: 3px 8px; }
+.signal.real { background: var(--green); color: #062b16; }
+.signal.solid { background: var(--amber); color: #3a2500; }
+.signal.modest { background: #8a8272; color: #14100c; }
+.card.signal-real, .detail.signal-real { border-color: var(--green); }
+.card.signal-solid, .detail.signal-solid { border-color: var(--amber); }
+.card.signal-modest, .detail.signal-modest { border-color: #8a8272; }
+.card h3 { margin: 4px 0 0; font-size: 18px; line-height: 1.3; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.meta { color: var(--muted); font-size: 14px; margin: 0; }
+.price { font-size: 20px; font-weight: 800; margin: 4px 0 0; }
+.price s { color: var(--muted); font-weight: 400; font-size: 15px; }
+.save { color: var(--green); font-size: 14px; font-weight: 700; }
+.checked { color: var(--muted); font-size: 13px; margin: 0; }
+.cta { margin: 8px 0 0; }
+.cta a { font-weight: 700; }
+.method { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); }
+.method h2 { color: var(--ink); font-size: 22px; }
+.method li { margin-bottom: 8px; }
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-top: 20px; }
+.detail h1 { font-size: 30px; }
+.bigprice { font-size: 32px; font-weight: 800; margin: 8px 0 0; }
+.bigprice s { color: var(--muted); font-size: 20px; font-weight: 400; }
+.save-line { color: var(--green); font-weight: 700; }
+.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 18px 0; }
+.detail dt { font-weight: 700; }
+.detail dd { margin: 0; }
+.warn { color: var(--muted); font-size: 14px; }
+.back { margin-top: 20px; }
+footer { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) {
+  h1 { font-size: 30px; }
+  .detail h1 { font-size: 24px; }
+  .controls label { flex: 1 1 45%; }
+  .tag { display: none; }
+}
