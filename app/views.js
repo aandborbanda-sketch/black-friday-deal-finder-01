@@ -40,6 +40,8 @@ export function listPage(deals, state) {
   const sortOpts = ["Biggest discount", "Lowest price", "Biggest saving ($)", "A–Z"]
     .map((o) => `<option${state.sort === o ? " selected" : ""}>${escape(o)}</option>`)
     .join("");
+  const top = [...deals].sort((a, b) => percentOff(b) - percentOff(a))[0];
+  const totalSave = deals.reduce((sum, d) => sum + (d.was - d.price), 0);
   return `<section class="hero">
   <p class="kicker">Black Friday · 27 Nov 2026 — Cyber Monday 30 Nov</p>
   <h1>Black Friday Deal Finder</h1>
@@ -47,10 +49,19 @@ export function listPage(deals, state) {
   on Black Friday itself. Every price below was verified against the store's
   own sale price today — and every deal carries an honest verdict on whether
   it is really a deal.</p>
-  <p class="stats"><strong>${deals.length} deals</strong> on the board ·
-  <strong>${realCount(deals)} real deals</strong> (40%+ off) ·
-  <strong>up to ${Math.max(...deals.map(percentOff))}% off</strong> ·
-  checked ${escape(CHECKED_LABEL)}</p>
+  <div class="tiles">
+    <div class="tile"><b>${deals.length}</b><span>deals on the board</span></div>
+    <div class="tile"><b>${realCount(deals)}</b><span>REAL DEALs (40%+ off)</span></div>
+    <div class="tile"><b>${Math.max(...deals.map(percentOff))}%</b><span>biggest discount</span></div>
+    <div class="tile"><b>${usd(totalSave)}</b><span>total savings vs usual prices</span></div>
+  </div>
+  <p class="checked" style="margin-top:12px">All prices checked ${escape(CHECKED_LABEL)}</p>
+</section>
+<section class="spotlight">
+  <p class="flag">★ Deal of the day — biggest discount on the board</p>
+  <h2><a href="#/deal/${encodeURIComponent(top.id)}">${escape(top.title)}</a></h2>
+  <div class="prices"><span class="now">${usd(top.price)}</span><s class="was">${usd(top.was)}</s><span class="off">-${percentOff(top)}%</span></div>
+  <p class="go">${escape(top.store)} · checked ${day(top.checked)} · <a href="#/deal/${encodeURIComponent(top.id)}">See why it earns ${signalOf(top).label} →</a></p>
 </section>
 <section class="controls">
   <label class="search">Search <input type="search" id="q" placeholder="Try “AirPods”, “TV”, “LEGO”…" value="${escape(state.q)}"></label>

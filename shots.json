@@ -1,1 +1,6 @@
-[{"file":"1-board.jpg","path":"#/","viewport":{"height":800,"width":1280}},{"file":"2-deal.jpg","path":"#/deal/airpods-pro-3","viewport":{"height":800,"width":1280}},{"file":"3-board-filtered.jpg","path":"#/","viewport":{"height":800,"width":1280}},{"file":"4-board-phone.jpg","path":"#/","viewport":{"height":844,"width":390}}]
+[
+  { "file": "1-board.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-search-filtered.jpg", "path": "#/ (search “headphones” + 40% off or more filter applied)", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-deal.jpg", "path": "#/deal/beats-studio-pro", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "4-board-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } }
+]
